@@ -1,0 +1,23 @@
+{
+  "trustedBuilders": [
+    {
+      "id": "https://builders.example.com/trusted-runner/v2",
+      "level": 3
+    },
+    {
+      "id": "https://builders.example.com/basic-runner/v1",
+      "level": 1
+    }
+  ],
+  "buildType": "https://builds.example.com/make-tarball/v1",
+  "externalParameters": {
+    "repository": [
+      "https://git.example.com/demo/tool"
+    ],
+    "ref": [
+      "refs/heads/main",
+      "refs/tags/v1"
+    ]
+  },
+  "minLevel": 2
+}

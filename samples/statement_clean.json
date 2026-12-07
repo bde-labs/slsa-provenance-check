@@ -1,0 +1,42 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "subject": [
+    {
+      "name": "example-tool.tar",
+      "digest": {
+        "sha256": "628c0d276c756e91084c5e3052093fabee26183b5e8a03c38fb683e6a90177c6"
+      }
+    }
+  ],
+  "predicateType": "https://slsa.dev/provenance/v1",
+  "predicate": {
+    "buildDefinition": {
+      "buildType": "https://builds.example.com/make-tarball/v1",
+      "externalParameters": {
+        "repository": "https://git.example.com/demo/tool",
+        "ref": "refs/heads/main"
+      },
+      "internalParameters": {
+        "runner": "pool-a"
+      },
+      "resolvedDependencies": [
+        {
+          "uri": "git+https://git.example.com/demo/tool@refs/heads/main",
+          "digest": {
+            "gitCommit": "0123456789abcdef0123456789abcdef01234567"
+          }
+        }
+      ]
+    },
+    "runDetails": {
+      "builder": {
+        "id": "https://builders.example.com/trusted-runner/v2"
+      },
+      "metadata": {
+        "invocationId": "run-1",
+        "startedOn": "2026-11-02T14:30:00Z",
+        "finishedOn": "2026-11-02T14:35:10Z"
+      }
+    }
+  }
+}
