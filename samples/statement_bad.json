@@ -1,0 +1,46 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "subject": [
+    {
+      "name": "other.tar",
+      "digest": {
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "name": "no-digest.tar"
+    }
+  ],
+  "predicateType": "https://slsa.dev/provenance/v0.2",
+  "predicate": {
+    "buildDefinition": {
+      "buildType": "https://builds.example.com/make-tarball/v1",
+      "externalParameters": {
+        "repository": "https://git.example.com/other/tool",
+        "ref": "refs/heads/main",
+        "extra": "1"
+      },
+      "internalParameters": {
+        "ref": "x"
+      },
+      "resolvedDependencies": [
+        {
+          "uri": "git+https://git.example.com/demo/tool@refs/heads/main",
+          "digest": {
+            "gitCommit": "0123456789abcdef0123456789abcdef01234567"
+          }
+        }
+      ]
+    },
+    "runDetails": {
+      "builder": {
+        "id": "https://builders.example.com/basic-runner/v1"
+      },
+      "metadata": {
+        "invocationId": "run-1",
+        "startedOn": "2026-11-02 14:30:00",
+        "finishedOn": "2026-11-02T14:35:10Z"
+      }
+    }
+  }
+}
