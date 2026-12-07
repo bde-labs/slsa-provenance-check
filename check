@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -u
+cd "$(dirname "$0")" || exit 1
+export PYTHONDONTWRITEBYTECODE=1
+fail=0
+python3 -B -m unittest discover -s tests -t . || fail=1
+expect() {
+  want=$1
+  shift
+  python3 -B -m slsa_provenance_check "$@" >/dev/null 2>&1
+  code=$?
+  [ "$code" -eq "$want" ] || { echo "expected exit $want for: $*, got $code"; fail=1; }
+}
+expect 0 --statement samples/statement_clean.json --artifact samples/artifact.txt --policy samples/policy.json
+expect 0 --statement samples/envelope_clean.json --artifact samples/artifact.txt --policy samples/policy.json
+expect 1 --statement samples/statement_bad.json --artifact samples/artifact.txt --policy samples/policy.json
+expect 2 --statement samples/statement_clean.json --artifact samples/artifact.txt --policy samples/policy_bad.json
+expect 2 --statement samples/missing.json --artifact samples/artifact.txt --policy samples/policy.json
+expect 2 --bogus
+if [ $fail -eq 0 ]; then echo "check: ok"; else echo "check: FAILED"; fail=1; fi
+exit $fail
